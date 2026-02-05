@@ -1,0 +1,6 @@
+redis-server --version
+redis-cli
+redis-cli INFO memory
+redis-cli INFO stats
+redis-cli DBSIZE
+redis-cli FLUSHALL   
