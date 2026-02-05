@@ -1,0 +1,26 @@
+Step 1: SSH into your Ubuntu VM
+Step 2: Update linux package
+      sudo apt-get update
+Step 3: Install Redis
+      sudo apt install redis-server
+Step 4: Check redis server status and enable the service
+      systemctl status redis-server.service
+      systemctl status redis-server.service
+      Enter the command 'redis-cli'
+Step 5: Check service network status
+      netstat -nltp | grep -i redis
+Step 6: For enabling remote access 
+      vim /etc/redis/redis.conf 
+      change bind address from 127.0.0.1 -> 0.0.0.0
+Step 7: Enable password authentication
+      vim /etc/redis/redis.conf
+      Change  "#requirepass foobared" to "requirepass StrongRedisPassword"
+Step 8: Restart Redis service
+      systemctl restart redis-server.service
+      systemctl status redis-server.service
+Step 9: Check authentication
+      redis-cli >> Auth StrongRedisPassword
+      It will prompt ":ok"
+
+      
+
